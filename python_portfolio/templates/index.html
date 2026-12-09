@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ profile.name }} — Data Science &amp; GenAI Portfolio</title>
+    <meta name="description" content="{{ profile.intro }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#top" class="brand">{{ profile.name }}</a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="/download-resume" class="btn btn-primary btn-sm">Download Resume</a>
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-toggle"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <div id="mobileMenu" class="mobile-menu" hidden>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <a href="/download-resume" class="btn btn-primary btn-full">Download Resume</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="top" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <p class="kicker">{{ profile.title }}</p>
+              <h1 class="hero-title">{{ profile.name }}</h1>
+              <p class="hero-intro">{{ profile.intro }}</p>
+
+              <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Projects</a>
+                <a href="/download-resume" class="btn btn-secondary">Download Resume</a>
+                <a href="#contact" class="btn btn-ghost">Contact Me</a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <img
+                src="{{ url_for('static', filename=profile.hero_image) }}"
+                alt="Abstract geometric data visualization"
+              />
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-cell">
+              <span class="summary-label">Degree</span>
+              <strong class="summary-value">B.Tech in Computer Science &amp; Engineering</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Institution</span>
+              <strong class="summary-value">CDGI, Indore · Class of 2026</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Experience</span>
+              <strong class="summary-value">Python Dev Intern · InfoTact Solutions</strong>
+            </div>
+            <div class="summary-cell">
+              <span class="summary-label">Core Focus</span>
+              <strong class="summary-value">Data Science · ML · Generative AI</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section">
+        <div class="container split-grid">
+          <div>
+            <p class="kicker">Background</p>
+            <h2 class="section-title">About Me</h2>
+            <p class="body-copy">{{ profile.intro }}</p>
+            <div class="mt-6">
+              <button type="button" id="openResumeBtn" class="btn btn-secondary btn-sm">
+                Preview Updated Resume
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-meta">
+              <span>Education</span>
+              <span class="mono accent">{{ profile.education.period }} · CGPA {{ profile.education.cgpa }}</span>
+            </div>
+            <h3 class="card-heading">{{ profile.education.degree }}</h3>
+            <p class="muted">{{ profile.education.institution }}</p>
+
+            <div class="divider-grid">
+              <div>
+                <p class="summary-label">{{ profile.education.secondary_level }}</p>
+                <p class="small-strong">{{ profile.education.secondary_school }}</p>
+                <p class="mono muted-sm">
+                  {{ profile.education.secondary_year }} · {{ profile.education.secondary_score }}
+                </p>
+              </div>
+              <div>
+                <p class="summary-label">Training</p>
+                <p class="small-strong">{{ profile.training.program }}</p>
+                <p class="mono muted-sm">{{ profile.training.period }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker">Python &amp; Data Science Stack</p>
+              <h2 class="section-title">Skills &amp; Capabilities</h2>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Filter skills by domain">
+              <button type="button" class="tab active" data-skill-filter="All">All</button>
+              <button type="button" class="tab" data-skill-filter="Python & Libraries">
+                Python &amp; Libraries
+              </button>
+              <button type="button" class="tab" data-skill-filter="ML & Data Science">
+                ML &amp; Data Science
+              </button>
+              <button type="button" class="tab" data-skill-filter="Generative AI">
+                Generative AI
+              </button>
+            </div>
+          </div>
+
+          <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-card" data-skill-category="{{ skill.category }}">
+              <h3>{{ skill.name }}</h3>
+              <div class="skill-meta">
+                <span>{{ skill.focus }}</span>
+                <span>·</span>
+                <span class="skill-cat">{{ skill.category }}</span>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <p class="kicker">Selected Work</p>
+              <h2 class="section-title">Projects</h2>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Filter projects by status">
+              <button type="button" class="tab active" data-project-filter="All">All Projects</button>
+              <button type="button" class="tab" data-project-filter="Completed">Completed</button>
+              <button type="button" class="tab" data-project-filter="Upcoming">Upcoming</button>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            {% for project in projects %}
+            <article class="project-card" data-project-status="{{ project.status }}">
+              <div class="project-media">
+                <img
+                  src="{{ url_for('static', filename=project.image) }}"
+                  alt="{{ project.title }}"
+                />
+              </div>
+              <div class="project-body">
+                <div class="card-meta">
+                  <span>{{ project.domain }}</span>
+                  <span class="{% if project.status == 'Upcoming' %}status-upcoming{% else %}status-complete{% endif %}">
+                    {{ project.status }}
+                  </span>
+                </div>
+                <h3 class="card-heading">{{ project.title }}</h3>
+                <p class="body-copy-sm">{{ project.summary }}</p>
+                <p class="tech-line">{{ project.technologies | join(' · ') }}</p>
+
+                <div class="project-actions">
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm project-detail-btn"
+                    data-title="{{ project.title }}"
+                    data-domain="{{ project.domain }}"
+                    data-status="{{ project.status }}"
+                    data-summary="{{ project.summary }}"
+                    data-tech="{{ project.technologies | join(' · ') }}"
+                    data-steps="{{ project.steps | join('||') }}"
+                    data-github="{{ project.github_url }}"
+                  >
+                    Project Details
+                  </button>
+                  <a
+                    href="{{ project.github_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="section">
+        <div class="container split-grid">
+          <div>
+            <p class="kicker">Work History</p>
+            <h2 class="section-title">Experience</h2>
+            <p class="body-copy">
+              Industry internship applying Python development, data libraries, debugging, and Git
+              collaboration workflows.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="exp-header">
+              <div>
+                <h3 class="card-heading">{{ profile.experience.role }}</h3>
+                <p class="accent">{{ profile.experience.company }}</p>
+              </div>
+              <span class="mono muted-sm">{{ profile.experience.period }}</span>
+            </div>
+            <ul class="exp-list">
+              {% for item in profile.experience.highlights %}
+              <li>
+                <span class="mono accent">0{{ loop.index }}.</span>
+                <span>{{ item }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="container split-grid">
+          <div>
+            <p class="kicker">Get in Touch</p>
+            <h2 class="section-title">Contact</h2>
+            <p class="body-copy">
+              Open to Data Science, Machine Learning, Generative AI, and Python-based roles as well
+              as freelance data projects.
+            </p>
+
+            <div class="contact-links">
+              <div class="contact-row">
+                <a href="mailto:{{ profile.contact.email }}">{{ profile.contact.email }}</a>
+                <button
+                  type="button"
+                  id="copyEmailBtn"
+                  data-email="{{ profile.contact.email }}"
+                  class="btn btn-secondary btn-xs"
+                >
+                  Copy
+                </button>
+              </div>
+              <a class="contact-row" href="tel:+919343155610">
+                <span class="mono">{{ profile.contact.phone }}</span>
+              </a>
+              <div class="contact-row">
+                <span>{{ profile.location }}</span>
+              </div>
+              <a
+                class="contact-row"
+                href="{{ profile.contact.linkedin }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>LinkedIn Profile</span>
+                <span>↗</span>
+              </a>
+              <a
+                class="contact-row"
+                href="{{ profile.contact.github }}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>GitHub · Roshni123-gif</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form id="contactForm" class="card form-stack" data-to="{{ profile.contact.email }}">
+            <div class="form-row">
+              <div>
+                <label for="senderName">Your Name</label>
+                <input id="senderName" type="text" required placeholder="Enter your name" />
+              </div>
+              <div>
+                <label for="senderEmail">Email Address</label>
+                <input id="senderEmail" type="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div>
+              <label for="senderMessage">Message</label>
+              <textarea
+                id="senderMessage"
+                rows="4"
+                required
+                placeholder="Share details about the opportunity or project..."
+              ></textarea>
+            </div>
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary">Send Email</button>
+              <span id="formStatus" class="accent small-text" role="status"></span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>{{ profile.name }}</strong>
+          <p class="muted-sm">{{ profile.title }}</p>
+        </div>
+        <div class="footer-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-links">
+          <a href="mailto:{{ profile.contact.email }}">Email</a>
+          <a href="{{ profile.contact.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="{{ profile.contact.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; 2026 {{ profile.name }}. All rights reserved.</span>
+        <span>{{ profile.education.institution }}</span>
+      </div>
+    </footer>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="modal" hidden role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <p id="modalDomain" class="kicker"></p>
+            <h3 id="modalTitle" class="card-heading"></h3>
+          </div>
+          <button type="button" id="closeProjectModal" class="btn btn-secondary btn-xs">✕</button>
+        </div>
+        <p id="modalSummary" class="body-copy-sm"></p>
+        <ul id="modalSteps" class="exp-list"></ul>
+        <div class="modal-footer">
+          <span id="modalTech" class="mono muted-sm"></span>
+          <a id="modalGithub" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resume Preview Modal -->
+    <div id="resumeModal" class="modal" hidden role="dialog" aria-modal="true">
+      <div class="modal-card modal-wide">
+        <div class="modal-header">
+          <h3>{{ profile.name }} — Resume</h3>
+          <div class="nav-actions">
+            <a href="/download-resume" class="btn btn-primary btn-xs">Download PDF</a>
+            <button type="button" id="closeResumeModal" class="btn btn-secondary btn-xs">✕</button>
+          </div>
+        </div>
+        <iframe src="/view-resume" title="Resume Preview" class="resume-frame"></iframe>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

@@ -1,9 +1,8 @@
 export type SkillCategory =
   | 'All'
-  | 'Data & ML'
-  | 'Generative AI'
-  | 'Backend & Web'
-  | 'CS & Tools';
+  | 'Python & Libraries'
+  | 'ML & Data Science'
+  | 'Generative AI';
 
 export interface SkillItem {
   name: string;
@@ -82,31 +81,30 @@ export const HERO_VISUAL = {
 };
 
 export const SKILLS: SkillItem[] = [
-  { name: 'Python', category: 'Data & ML', focus: 'Programming & Modeling' },
-  { name: 'SQL', category: 'Data & ML', focus: 'Relational Queries' },
-  { name: 'Pandas', category: 'Data & ML', focus: 'Data Manipulation' },
-  { name: 'NumPy', category: 'Data & ML', focus: 'Numerical Computing' },
-  { name: 'Scikit-learn', category: 'Data & ML', focus: 'Model Pipelines' },
-  { name: 'Matplotlib', category: 'Data & ML', focus: 'Data Visualization' },
-  { name: 'Statistics', category: 'Data & ML', focus: 'Inferential Foundations' },
-  { name: 'Probability', category: 'Data & ML', focus: 'Stochastic Reasoning' },
-  { name: 'Machine Learning', category: 'Data & ML', focus: 'Supervised & Unsupervised' },
-  { name: 'Data Analysis', category: 'Data & ML', focus: 'Exploratory Insights' },
+  { name: 'Python', category: 'Python & Libraries', focus: 'Core Language & OOP' },
+  { name: 'Pandas', category: 'Python & Libraries', focus: 'Data Manipulation' },
+  { name: 'NumPy', category: 'Python & Libraries', focus: 'Numerical Computing' },
+  { name: 'Scikit-learn', category: 'Python & Libraries', focus: 'ML Model Pipelines' },
+  { name: 'Matplotlib', category: 'Python & Libraries', focus: 'Data Visualization' },
+  { name: 'Streamlit', category: 'Python & Libraries', focus: 'Interactive Python UI' },
+  { name: 'FastAPI', category: 'Python & Libraries', focus: 'Python REST APIs' },
+  { name: 'Flask', category: 'Python & Libraries', focus: 'Python Web Backends' },
+  { name: 'Git & GitHub', category: 'Python & Libraries', focus: 'Version Control' },
+
+  { name: 'Machine Learning', category: 'ML & Data Science', focus: 'Supervised & Unsupervised' },
+  { name: 'Data Analysis', category: 'ML & Data Science', focus: 'Exploratory Insights' },
+  { name: 'Statistics', category: 'ML & Data Science', focus: 'Inferential Foundations' },
+  { name: 'Probability', category: 'ML & Data Science', focus: 'Stochastic Reasoning' },
+  { name: 'K-Means Clustering', category: 'ML & Data Science', focus: 'Customer Segmentation' },
+  { name: 'PCA', category: 'ML & Data Science', focus: 'Dimensionality Reduction' },
+  { name: 'Feature Scaling', category: 'ML & Data Science', focus: 'Data Preprocessing' },
+  { name: 'SQL & MySQL', category: 'ML & Data Science', focus: 'Relational Queries & DBMS' },
+
   { name: 'Generative AI', category: 'Generative AI', focus: 'AI-Powered Solutions' },
   { name: 'LLMs', category: 'Generative AI', focus: 'Large Language Models' },
   { name: 'Prompt Engineering', category: 'Generative AI', focus: 'Structured Prompting' },
   { name: 'Embeddings', category: 'Generative AI', focus: 'Vector Representations' },
   { name: 'RAG', category: 'Generative AI', focus: 'Retrieval-Augmented Generation' },
-  { name: 'FastAPI', category: 'Backend & Web', focus: 'Python REST APIs' },
-  { name: 'Flask', category: 'Backend & Web', focus: 'Web Applications' },
-  { name: 'MySQL', category: 'Backend & Web', focus: 'Relational Databases' },
-  { name: 'REST API Fundamentals', category: 'Backend & Web', focus: 'API Design' },
-  { name: 'HTML & CSS', category: 'Backend & Web', focus: 'Web Interfaces' },
-  { name: 'C++', category: 'CS & Tools', focus: 'Core Programming' },
-  { name: 'OOP & CRUD', category: 'CS & Tools', focus: 'Software Architecture' },
-  { name: 'Data Structures', category: 'CS & Tools', focus: 'CS Fundamentals' },
-  { name: 'DBMS & OS', category: 'CS & Tools', focus: 'Systems & Networks' },
-  { name: 'Git & GitHub', category: 'CS & Tools', focus: 'Version Control' },
 ];
 
 export const PROJECTS: ProjectItem[] = [

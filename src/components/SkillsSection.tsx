@@ -4,10 +4,9 @@ import { SKILLS, type SkillCategory } from '../data/portfolio';
 
 const CATEGORIES: SkillCategory[] = [
   'All',
-  'Data & ML',
+  'Python & Libraries',
+  'ML & Data Science',
   'Generative AI',
-  'Backend & Web',
-  'CS & Tools',
 ];
 
 export function SkillsSection() {
@@ -24,7 +23,7 @@ export function SkillsSection() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div>
-            <p className="text-sm font-medium text-indigo-300">Technical Stack</p>
+            <p className="text-sm font-medium text-indigo-300">Python &amp; Data Science Stack</p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
               Skills &amp; Capabilities
             </h2>

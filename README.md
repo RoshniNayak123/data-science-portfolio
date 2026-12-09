@@ -12,7 +12,7 @@ Personal portfolio website for **Roshni Nayak**, showcasing education, technical
 
 - **Hero & Summary:** Introduction with direct actions to view projects, download the resume PDF, or jump to contact details.
 - **About & Education:** Academic background (B.Tech CSE, Class XII) and Python with Machine Learning training details, plus an inline PDF resume preview modal.
-- **Filterable Skills:** Categorized view across Data & ML, Generative AI, Backend & Web, and CS & Tools.
+- **Filterable Skills:** Focused across Python & Libraries, ML & Data Science, and Generative AI.
 - **Projects Showcase:**
   - **Customer Segmentation** — Python, Pandas, NumPy, Scikit-learn, Matplotlib, K-Means, PCA
   - **Bank Management System** — Python, Streamlit, JSON
@@ -22,8 +22,9 @@ Personal portfolio website for **Roshni Nayak**, showcasing education, technical
 
 ## Tech Stack
 
-- **Frontend:** React, TypeScript, Vite
-- **Styling & Animation:** Tailwind CSS, Motion, Lucide React
+- **Python & Libraries:** Python, Pandas, NumPy, Scikit-learn, Matplotlib, Streamlit, FastAPI, Flask, Git & GitHub
+- **ML & Data Science:** Machine Learning, Data Analysis, Statistics, Probability, K-Means Clustering, PCA, Feature Scaling, SQL & MySQL
+- **Generative AI:** Generative AI, LLMs, Prompt Engineering, Embeddings, RAG
 
 ## Getting Started
 

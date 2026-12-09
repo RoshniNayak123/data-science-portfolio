@@ -52,8 +52,8 @@ export function ContactSection() {
               Contact
             </h2>
             <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-md">
-              Open to Data Science, Machine Learning, Generative AI, and Python software
-              engineering roles as well as freelance projects.
+              Open to Data Science, Machine Learning, Generative AI, and Python-based
+              roles as well as freelance data projects.
             </p>
 
             <div className="mt-8 space-y-3">
